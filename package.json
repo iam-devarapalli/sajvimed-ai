@@ -1,0 +1,23 @@
+{
+  "dependencies": {
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "scripts": {
+    "build": "npm run typecheck && esbuild app.tsx --bundle --minify --outfile=dist/app.js",
+    "typecheck": "tsc --noEmit",
+    "test": "node --import tsx --test test.ts"
+  },
+  "name": "sajvimed",
+  "type": "module",
+  "private": true,
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "esbuild": "^0.28.2",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.16",
+    "typescript": "5.9"
+  }
+}
