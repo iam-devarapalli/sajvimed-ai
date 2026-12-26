@@ -1,0 +1,47 @@
+name: Deploy SajviMed demo
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: sajvimed-pages
+  cancel-in-progress: false
+
+jobs:
+  prepare:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - name: Stage only the compiled demo
+        run: |
+          set -eu
+          mkdir -p "$RUNNER_TEMP/site"
+          for file in index.html style.css app.js topics.json; do
+            test -s "dist/$file" && test ! -L "dist/$file" || exit 1
+            cp "dist/$file" "$RUNNER_TEMP/site/"
+          done
+          python3 -m json.tool dist/topics.json > /dev/null
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/site
+
+  deploy:
+    needs: prepare
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.publish.outputs.page_url }}
+    runs-on: ubuntu-latest
+    steps:
+      - id: publish
+        uses: actions/deploy-pages@v4
