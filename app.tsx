@@ -249,6 +249,17 @@ function App() {
             Emergency in India? Call <a href="tel:112">112</a>. This chat cannot
             assess urgency.
           </small>
+          <small className="developer-credit">
+            © {new Date().getFullYear()} SajviMed AI · Designed &amp; Developed
+            by{" "}
+            <a
+              href="https://iam-devarapalli.github.io/"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              Srinivas Devarapalli
+            </a>
+          </small>
         </footer>
       </main>
     </>
